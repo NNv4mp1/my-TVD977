@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Дневники Вампира — фан-сайт</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-dark: #0b0809;
+    --bg-panel: #16100f;
+    --accent: #8b0000;
+    --accent-bright: #c41e3a;
+    --text: #d8cfc4;
+    --text-dim: #9a8f84;
+    --border: #3a2626;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg-dark);
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(139, 0, 0, .12), transparent 55%),
+      radial-gradient(ellipse at 85% 100%, rgba(90, 10, 10, .10), transparent 50%);
+    color: var(--text);
+    font-family: 'EB Garamond', serif;
+    line-height: 1.7;
+  }
+
+  /* ---------- Шапка ---------- */
+  header {
+    text-align: center;
+    padding: 90px 20px 60px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  header::after {
+    content: "🦇";
+    position: absolute;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 28px;
+    opacity: .55;
+  }
+
+  h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2rem, 6vw, 4rem);
+    letter-spacing: .12em;
+    color: var(--accent-bright);
+    text-shadow: 0 0 25px rgba(196, 30, 58, .35);
+    text-transform: uppercase;
+  }
+
+  .subtitle {
+    margin-top: 14px;
+    color: var(--text-dim);
+    font-style: italic;
+    font-size: 1.15rem;
+  }
+
+  /* ---------- Навигация ---------- */
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 34px;
+    padding: 18px 10px;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: rgba(11, 8, 9, .92);
+    backdrop-filter: blur(6px);
+    z-index: 10;
+  }
+
+  nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-family: 'Cinzel', serif;
+    font-size: .95rem;
+    letter-spacing: .08em;
+    padding: 4px 6px;
+    border-bottom: 2px solid transparent;
+    transition: .3s;
+  }
+
+  nav a:hover {
+    color: var(--accent-bright);
+    border-bottom-color: var(--accent-bright);
+  }
+
+  /* ---------- Секции ---------- */
+  main { max-width: 900px; margin: 0 auto; padding: 60px 24px 80px; }
+
+  section { margin-bottom: 80px; }
+
+  h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.7rem;
+    color: var(--text);
+    letter-spacing: .1em;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  h2::before {
+    content: "";
+    display: inline-block;
+    width: 38px;
+    height: 2px;
+    background: var(--accent);
+  }
+
+  .panel {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    padding: 28px 32px;
+    border-radius: 4px;
+  }
+
+  .panel p { margin-bottom: 14px; }
+  .panel p:last-child { margin-bottom: 0; }
+
+  .lead { font-size: 1.15rem; }
+  .quote {
+    font-style: italic;
+    color: var(--accent-bright);
+    border-top: 1px dashed var(--border);
+    border-bottom: 1px dashed var(--border);
+    padding: 14px 0;
+    margin: 20px 0;
+    text-align: center;
+    font-size: 1.1rem;
+  }
+
+  /* ---------- Персонажи ---------- */
+  .chars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+
+  .char-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 24px;
+    transition: transform .3s, box-shadow .3s, border-color .3s;
+  }
+
+  .char-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+    box-shadow: 0 10px 30px rgba(139, 0, 0, .25);
+  }
+
+  .char-card h3 {
+    font-family: 'Cinzel', serif;
+    color: var(--accent-bright);
+    font-size: 1.15rem;
+    margin-bottom: 10px;
+  }
+
+  .char-card p { font-size: .98rem; color: var(--text-dim); }
+
+  /* ---------- Сезоны ---------- */
+  ol.seasons { list-style: none; counter-reset: season; }
+
+  .seasons li {
+    counter-increment: season;
+    padding: 14px 16px 14px 62px;
+    position: relative;
+    border-bottom: 1px solid rgba(58, 38, 38, .5);
+  }
+
+  .seasons li::before {
+    content: counter(season);
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-family: 'Cinzel', serif;
+    color: var(--accent-bright);
+  }
+
+  /* ---------- Форма ---------- */
+  form { display: grid; gap: 16px; }
+
+  label { font-family: 'Cinzel', serif; font-size: .9rem; letter-spacing: .05em; }
+
+  input, textarea {
+    width: 100%;
+    background: #0e0a0a;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 1rem;
+    border-radius: 3px;
+    transition: border-color .3s;
+  }
+
+  input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent-bright);
+    box-shadow: 0 0 0 2px rgba(196, 30, 58, .15);
+  }
+
+  button {
+    justify-self: start;
+    background: linear-gradient(135deg, var(--accent), var(--accent-bright));
+    color: #f5e9e4;
+    border: none;
+    padding: 13px 38px;
+    font-family: 'Cinzel', serif;
+    letter-spacing: .1em;
+    font-size: .95rem;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: .3s;
+  }
+
+  button:hover { filter: brightness(1.25); box-shadow: 0 0 20px rgba(196, 30, 58, .4); }
+
+  /* ---------- Подвал ---------- */
+  footer {
+    text-align: center;
+    padding: 34px 20px;
+    border-top: 1px solid var(--border);
+    color: var(--text-dim);
+    font-size: .9rem;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Дневники Вампира</h1>
+  <p class="subtitle">"Hello, brother." — Мистик Фоллс ждёт тебя</p>
+</header>
+
+<nav>
+  <a href="#about">О сериале</a>
+  <a href="#chars">Персонажи</a>
+  <a href="#seasons">Сезоны</a>
+  <a href="#contact">Гостевая книга</a>
+</nav>
+
+<main>
+  <section id="about">
+    <h2>О сериале</h2>
+    <div class="panel">
+      <p class="lead">«Дневники вампира» — американский сериал, снятый по одноимённой серии книг Л. Дж. Смит. Он выходил с 2009 по 2017 год и насчитывает восемь сезонов.</p>
+      <p>Действие разворачивается в вымышленном городке Мистик Фоллс, штат Вирджиния. Старшеклассница Елена Гилберт после трагедии встречает загадочного новичка Стефана Сальваторе — и постепенно узнаёт, что в её тихом городке живут вампиры, оборотни, ведьмы и многое другое.</p>
+      <div class="quote">«Я — вампир, и это моя история»</div>
+      <p>Сериал объединяет мистику, драму, романтику и дружбу. За восемь сезонов герои переживают смерти, воскрешения, компульсии, гибриды и путешествия во времени — но в центре всегда остаётся выбор между любовью и долгом.</p>
+    </div>
+  </section>
+
+  <section id="chars">
+    <h2>Персонажи</h2>
+    <div class="chars">
+      <div class="char-card">
+        <h3>Елена Гилберт</h3>
+        <p>Главная героиня: обычная девушка, чья жизнь навсегда меняется после встречи с братьями Сальваторе.</p>
+      </div>
+      <div class="char-card">
+        <h3>Стефан Сальваторе</h3>
+        <p>Добрый вампир, питающийся кровью животных. Совесть команды и лучший брат, каким только можно быть.</p>
+      </div>
+      <div class="char-card">
+        <h3>Деймон Сальваторе</h3>
+        <p>Старший брат: харизматичный, опасный, непредсказуемый. Начинает как антагонист — становится любимцем зрителей.</p>
+      </div>
+      <div class="char-card">
+        <h3>Бонни Беннет</h3>
+        <p>Ведьма из древнего рода Беннетов. Не раз спасала друзей ценой собственной жизни.</p>
+      </div>
+      <div class="char-card">
+        <h3>Кэролайн Форбс</h3>
+        <p>Из «старательной девочки» — в одного из сильнейших вампиров. Символ роста персонажа в сериале.</p>
+      </div>
+      <div class="char-card">
+        <h3>Никлаус Майклсон</h3>
+        <p>Оригинальный гибрид. Получил собственный спин-офф «Первоисточные» — и не зря.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="seasons">
+    <h2>Кратко о сезонах</h2>
+    <ol class="seasons">
+      <li>Появление братьев Сальваторе и первые тайны Мистик Фоллс.</li>
+      <li>Кэтрин и Оригиналы: семья древнейших вампиров вступает в игру.</li>
+      <li>Спуск в тьму: гибриды, Клаус и потеря близких.</li>
+      <li>Силе и Риппер: Деймон выбирает между братом и Еленой.</li>
+      <li>Мир после гибели Елены-человека и путешествия в прошлое.</li>
+      <li>Младшие герои выходят на первый план.</li>
+      <li>Пожиратели людей и Сирена — новая угроза городу.</li>
+      <li>Финал: прощание, наследие и финальная жертвенная ночь.</li>
+    </ol>
+  </section>
+
+  <section id="contact">
+    <h2>Гостевая книга</h2>
+    <div class="panel">
+      <p>Поделитесь, кем из героев вы вдохновляетесь и какой момент сериала запомнился больше всего.</p>
+      <form onsubmit="event.preventDefault(); alert('Спасибо! Ваше сообщение сохранено в дневнике.'); this.reset();">
+        <label for="name">Ваше имя</label>
+        <input id="name" type="text" required placeholder="Например: Стефан С.">
+        <label for="msg">Сообщение</label>
+        <textarea id="msg" rows="4" required placeholder="Ваш любимый момент сериала..."></textarea>
+        <button type="submit">Оставить запись</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Фан-сайт по мотивам сериала «Дневники Вампира» (The Vampire Diaries, 2009–2017).<br>
+  Все права на сериал принадлежат их правообладателям.
+</footer>
+
+</body>
+</html>
